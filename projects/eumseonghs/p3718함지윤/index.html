@@ -1,0 +1,71 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <title>오늘 뭐 먹지? — 한 끼 뽑기</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./scripts.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="한 끼 뽑기 홈"><span class="brand-mark">밥</span><span>한 끼 뽑기</span></a>
+      <span class="top-note"><span class="status-dot"></span> 오늘의 메뉴 고민 해결 중</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="sparkle">✳</span> 오늘의 작은 고민</p>
+        <h1 id="page-title">오늘 뭐 먹지?<br><span>제가 골라드릴게요.</span></h1>
+        <p class="intro">메뉴 고민은 잠깐 내려두고,<br class="mobile-break"> 맛있는 한 끼를 만나보세요.</p>
+      </div>
+      <div class="food-doodle" aria-hidden="true">
+        <span class="doodle-sun"></span><span class="doodle-emoji">🍊</span>
+        <span class="doodle-caption">맛있는 하루!</span>
+      </div>
+    </section>
+
+    <section class="picker-card" aria-label="메뉴 추천">
+      <div class="controls">
+        <div class="control-heading">
+          <div><p class="section-label">어떤 메뉴가 끌리나요?</p><p class="helper"><strong id="menu-count">1,000+</strong>가지 실제 음식 메뉴를 준비했어요.</p></div>
+          <span class="tiny-spark" aria-hidden="true">✦</span>
+        </div>
+        <div class="category-list" role="group" aria-label="메뉴 종류 선택">
+          <button class="category active" type="button" data-category="전체" aria-pressed="true"><span>🍽️</span> 전체</button>
+          <button class="category" type="button" data-category="한식" aria-pressed="false"><span>🍚</span> 한식</button>
+          <button class="category" type="button" data-category="중식" aria-pressed="false"><span>🥟</span> 중식</button>
+          <button class="category" type="button" data-category="일식" aria-pressed="false"><span>🍣</span> 일식</button>
+          <button class="category" type="button" data-category="양식" aria-pressed="false"><span>🍝</span> 양식</button>
+          <button class="category" type="button" data-category="분식" aria-pressed="false"><span>🍜</span> 분식</button>
+          <button class="category" type="button" data-category="아시안" aria-pressed="false"><span>🍛</span> 아시안</button>
+        </div>
+        <button class="pick-button" id="pick-button" type="button"><span class="button-icon">✳</span> 오늘의 메뉴 뽑기 <span class="button-arrow">→</span></button>
+        <p class="hint"><span>☝️</span> 마음에 쏙 드는 메뉴가 나올 때까지 다시 뽑아도 좋아요!</p>
+      </div>
+
+      <div class="result-area" aria-live="polite" aria-atomic="true">
+        <div class="result-placeholder" id="result-placeholder">
+          <span class="placeholder-icon">🥢</span>
+          <p>오늘의 메뉴가<br><strong>여기에 도착해요!</strong></p>
+        </div>
+        <article class="result-card" id="result-card" hidden>
+          <div class="result-top"><span class="result-badge" id="result-category"></span><span class="result-label">오늘의 추천</span></div>
+          <div class="dish-emoji" id="dish-emoji" aria-hidden="true"></div>
+          <h2 id="dish-name"></h2>
+          <p class="dish-description" id="dish-description"></p>
+          <div class="result-bottom"><span>이 메뉴 어때요?</span><span class="heart" aria-hidden="true">♥</span></div>
+        </article>
+      </div>
+    </section>
+
+    <footer><span>좋은 메뉴는 좋은 하루의 시작이에요.</span><span class="footer-sun" aria-hidden="true">☀</span></footer>
+  </main>
+</body>
+</html>
+
+
+
+
