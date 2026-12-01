@@ -21,7 +21,7 @@
     ] }
   };
   const moods = {
-    dreamy: { label: '몽환적인', composition: ['위에서 아래를 내려다보는 로우 앵글 반측면 구도', '중앙에서 살짝 벗어난 비대칭 구도와 넉넉한 여백', '가까운 대상을 크게 두고 배경을 부드럽게 겹치는 구도'], color: ['보랏빛 그림자와 흐린 달빛의 은색', '연보라와 옅은 민트, 빛바랜 크림색', '푸른 회색 위에 번지는 연분홍빛'] },
+    dreamy: { label: '몽환적인', composition: ['위에서 아래를 내려다보는 하이 앵글 반측면 구도', '중앙에서 살짝 벗어난 비대칭 구도와 넉넉한 여백', '가까운 대상을 크게 두고 배경을 부드럽게 겹치는 구도'], color: ['보랏빛 그림자와 흐린 달빛의 은색', '연보라와 옅은 민트, 빛바랜 크림색', '푸른 회색 위에 번지는 연분홍빛'] },
     calm: { label: '고요한', composition: ['수평선을 화면 아래에 두고 넓은 하늘을 담는 구도', '정면 시점의 안정적인 중앙 구도', '시선을 천천히 안쪽으로 이끄는 대칭 구도'], color: ['채도를 낮춘 세이지 그린과 따뜻한 회색', '안개 낀 청록색과 부드러운 백색광', '짙은 남색과 희미한 아이보리'] },
     vivid: { label: '선명한', composition: ['강한 사선을 따라 시선이 움직이는 역동적인 구도', '대상을 화면 가까이 당긴 과감한 클로즈업', '전경과 배경을 크게 나누는 로우 앵글 구도'], color: ['짙은 배경에 라임과 코랄을 선명하게', '강한 청색과 오렌지의 보색 대비', '진한 자주색 위에 레몬빛 하이라이트'] },
     mysterious: { label: '신비로운', composition: ['어두운 전경 너머로 장면을 엿보는 프레임 구도', '중심을 비워두고 단서를 가장자리에 배치', '안개 속 소실점을 향해 깊어지는 원근 구도'], color: ['먹색과 딥그린, 한 점의 금빛', '푸른 검정과 희미한 보랏빛 안개', '차가운 회청색에 작은 호박색 광원'] },
@@ -74,9 +74,17 @@
       button.innerHTML = '<span aria-hidden="true">✓</span> 복사했어요';
       document.querySelector('#copy-status').textContent = '아이디어를 클립보드에 복사했어요.';
     } catch {
-      const temp = document.createElement('textarea'); temp.value = text; temp.setAttribute('readonly', ''); temp.style.position = 'fixed'; temp.style.opacity = '0'; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); temp.remove();
-      button.innerHTML = '<span aria-hidden="true">✓</span> 복사했어요';
-      document.querySelector('#copy-status').textContent = '아이디어를 복사했어요.';
+      const temp = document.createElement('textarea');
+      temp.value = text; temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed'; temp.style.opacity = '0';
+      document.body.appendChild(temp); temp.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { /* Explain how to copy manually. */ }
+      temp.remove(); button.focus();
+      if (copied) {
+        button.innerHTML = '<span aria-hidden="true">✓</span> 복사했어요';
+        document.querySelector('#copy-status').textContent = '아이디어를 복사했어요.';
+      } else document.querySelector('#copy-status').textContent = '자동 복사를 사용할 수 없어요. 결과 내용을 선택한 뒤 직접 복사해 주세요.';
     }
     window.setTimeout(() => { button.innerHTML = '<span aria-hidden="true">▢</span> 아이디어 복사하기'; }, 1800);
   });

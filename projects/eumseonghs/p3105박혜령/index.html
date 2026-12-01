@@ -8,7 +8,9 @@
   <title>버스 한눈에 | 출발 정보 길잡이</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css">
+    <script src="../gallery.js" defer></script>
   <script src="./scripts.js" defer></script>
+  <link rel="stylesheet" href="../gallery.css">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -44,7 +46,7 @@
         <label class="sr-only" for="destination">도착 장소를 입력해 주세요</label>
         <div class="search-row">
           <span class="search-symbol" aria-hidden="true">⌕</span>
-          <input id="destination" name="destination" type="search" placeholder="예: 시청, 중앙시장" autocomplete="off" aria-describedby="search-help">
+          <input id="destination" name="destination" type="search" placeholder="예: 음성터미널, 무극, 맹동" autocomplete="off" aria-describedby="search-help">
           <button class="voice-button" id="voice-button" type="button" aria-label="음성으로 장소 검색"><span aria-hidden="true">🎙</span><span class="voice-label">말로 검색</span></button>
           <button class="search-button" type="submit">검색하기</button>
         </div>
@@ -78,5 +80,6 @@
   </main>
 
   <footer><p>편하게 찾고, 안전하게 탑승하세요.</p><span>버스 한눈에</span></footer>
+  <a class="gallery-return" href="../">작품 목록으로</a>
 </body>
 </html>

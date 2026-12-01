@@ -64,13 +64,21 @@ genres.forEach((genre, index) => {
   grid.append(button);
 });
 function showRecommendations(reshuffle = false) {
+  if (!selected.size) return;
   const matches = catalog.filter(item => selected.has(item[0]));
   const pool = matches.length ? matches : catalog;
-  if (reshuffle && pool.length > 3) {
-    let next = [...pool].sort(() => Math.random() - .5).slice(0, 3);
-    if (next.every(item => lastResults.includes(item))) next = [...pool].slice(0, 3);
-    lastResults = next;
-  } else lastResults = [...pool].sort(() => Math.random() - .5).slice(0, 3);
+  // Fisher–Yates keeps selection unbiased; use another set when alternatives exist.
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  let next = shuffled.slice(0, 3);
+  if (reshuffle && pool.length > next.length && next.every(item => lastResults.includes(item))) {
+    const alternative = pool.find(item => !lastResults.includes(item));
+    next[next.length - 1] = alternative;
+  }
+  lastResults = next;
   const colors = ['#c9d9ff','#d9d0ff','#ffe0ba'];
   document.querySelector('#cardGrid').innerHTML = lastResults.map((item, i) => `<article class="webtoon-card" style="--tint:${colors[i%3]}"><div class="card-top"><span class="card-genre">${item[0]}</span><span class="card-score">PICK 0${i+1}</span></div><h3>${item[1]}</h3><p>${item[2]}</p><span class="card-bottom">${item[3]}　·　${item[4]}</span></article>`).join('');
   document.querySelector('#resultCount').textContent = `${[...selected].join(' · ')} 기반 추천`;

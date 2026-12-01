@@ -13,10 +13,31 @@ document.querySelectorAll('.era').forEach((button) => {
       const selected = item === button;
       item.classList.toggle('active', selected);
       item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
     });
     document.querySelector('.era-detail-icon').textContent = era.icon;
     document.querySelector('.detail-label').textContent = era.label;
     document.querySelector('.era-detail h3').textContent = era.title;
     document.querySelector('.detail-copy').textContent = era.copy;
+    document.querySelector('.detail-link').setAttribute('aria-label', `${button.querySelector('.era-name').textContent} 관련 이야기 보기`);
+    document.querySelector('.era-detail').setAttribute('aria-labelledby', button.id);
   });
 });
+
+const tabs = [...document.querySelectorAll('.era')];
+const panel = document.querySelector('.era-detail');
+panel.id = 'era-panel'; panel.setAttribute('role', 'tabpanel');
+tabs.forEach((tab, index) => {
+  tab.id = `era-tab-${index}`;
+  tab.setAttribute('aria-controls', panel.id);
+  tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+  tab.addEventListener('keydown', event => {
+    let target;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = (index + 1) % tabs.length;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = (index + tabs.length - 1) % tabs.length;
+    if (event.key === 'Home') target = 0;
+    if (event.key === 'End') target = tabs.length - 1;
+    if (target !== undefined) { event.preventDefault(); tabs[target].focus(); tabs[target].click(); }
+  });
+});
+panel.setAttribute('aria-labelledby', tabs[0].id);

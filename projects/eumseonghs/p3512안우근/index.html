@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="지금의 스타일을 발견하고, 나만의 무드를 기록하는 패션 트렌드 매거진 모드.">
+  <title>MODE — 오늘의 무드를 발견하다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../gallery.css">
+  <script src="../gallery.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="MODE 홈">M<span>O</span>DE<span class="wordmark-dot">.</span></a>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <a class="nav-link active" href="#discover">Discover</a>
+      <a class="nav-link" href="#trends">Trends</a>
+      <a class="nav-link" href="#community">Community</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-toggle" aria-label="검색 열기" title="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+      <button class="join-button" id="joinBtn">저장한 무드</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR DAILY STYLE JOURNAL <span class="eyebrow-date">— 2025 / ISSUE 04</span></p>
+        <h1>입는 순간,<br>나만의 <span>무드</span>가 돼.</h1>
+        <p class="hero-description">유행을 따라가기보다, 나다운 스타일을 발견하는 시간.<br class="desktop-only"> 오늘의 영감과 내일의 트렌드를 한곳에서 만나보세요.</p>
+        <a class="text-cta" href="#trends">지금 트렌드 둘러보기 <span>↘</span></a>
+        <div class="hero-foot"><div class="avatar-stack" aria-label="함께하는 스타일러"><span>J</span><span>M</span><span>H</span><span>+</span></div><p><strong>6</strong>가지 스타일을 둘러보세요</p></div>
+      </div>
+      <div class="hero-visual" aria-label="햇살 아래 여름 룩을 입은 모델">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1300&q=85" alt="따뜻한 햇살 아래 여름 스타일을 입은 모델">
+        <div class="visual-shade"></div>
+        <div class="photo-credit">SEOUL, 09:41 AM</div>
+        <div class="trend-sticker"><span class="sticker-top">THIS WEEK'S MOOD</span><strong>Soft<br>Summer</strong><span class="sticker-arrow">↗</span></div>
+        <div class="image-caption"><span class="caption-line"></span><span>THE ART OF<br>EVERYDAY DRESSING</span></div>
+      </div>
+      <div class="hero-index"><span>01</span><i></i>03</div>
+    </section>
+
+    <section class="trend-section" id="trends">
+      <div class="section-heading"><div><p class="eyebrow section-kicker">CURATED FOR YOUR MOOD</p><h2>지금, 눈여겨볼 <span>스타일</span></h2></div><a href="#trend-grid" class="view-all">전체 트렌드 보기 <span>↗</span></a></div>
+      <div id="searchPanel" class="style-search" hidden><label for="styleSearch">스타일 검색</label><input id="styleSearch" type="search" placeholder="제목이나 카테고리 검색"></div>
+      <div class="filter-row" role="group" aria-label="트렌드 카테고리">
+        <div class="filter-tabs"><button class="filter-chip selected" data-filter="all">All <span>06</span></button><button class="filter-chip" data-filter="daily">Daily</button><button class="filter-chip" data-filter="street">Street</button><button class="filter-chip" data-filter="minimal">Minimal</button><button class="filter-chip" data-filter="vintage">Vintage</button></div>
+        <button class="sort-button" id="sortBtn">이번 주 인기순 <span>⌄</span></button>
+      </div>
+      <div class="trend-grid" id="trend-grid">
+        <article class="trend-card" data-category="daily" data-likes="284"><a href="#community" class="card-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="산뜻한 데일리 스트리트 룩"><span class="card-tag">DAILY LOOK</span></a><div class="card-info"><div><p class="card-label">EASY DOES IT · 05.24</p><h3>꾸민 듯 안 꾸민 듯, 에포트리스 룩</h3></div><button class="like-button" aria-label="에포트리스 룩 저장" data-liked="false"><span>♡</span><small>284</small></button></div><div class="card-author"><span class="author-avatar av-peach">s</span><span>by <strong>soyeon.zip</strong></span><span class="card-arrow">↗</span></div></article>
+        <article class="trend-card" data-category="minimal" data-likes="196"><a href="#community" class="card-image"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="구조적인 실루엣의 모던 미니멀 룩"><span class="card-tag">MINIMAL</span></a><div class="card-info"><div><p class="card-label">LESS, BUT BETTER · 05.22</p><h3>단순한 실루엣이 주는 단단한 멋</h3></div><button class="like-button" aria-label="미니멀 룩 저장" data-liked="false"><span>♡</span><small>196</small></button></div><div class="card-author"><span class="author-avatar av-lilac">y</span><span>by <strong>yujin.archive</strong></span><span class="card-arrow">↗</span></div></article>
+        <article class="trend-card" data-category="vintage" data-likes="352"><a href="#community" class="card-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="빈티지 감성의 감각적인 데님 스타일"><span class="card-tag">VINTAGE</span></a><div class="card-info"><div><p class="card-label">A LITTLE NOSTALGIA · 05.20</p><h3>오래된 옷장에서 찾은 새로운 조합</h3></div><button class="like-button" aria-label="빈티지 룩 저장" data-liked="false"><span>♡</span><small>352</small></button></div><div class="card-author"><span class="author-avatar av-sage">m</span><span>by <strong>minseo.finds</strong></span><span class="card-arrow">↗</span></div></article>
+        <article class="trend-card" data-category="street" data-likes="418"><a href="#community" class="card-image"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=900&q=80" alt="개성 있는 액세서리의 스트리트 룩"><span class="card-tag">STREET</span></a><div class="card-info"><div><p class="card-label">CITY ON THE MOVE · 05.18</p><h3>도시의 리듬을 닮은 스트리트 레이어드</h3></div><button class="like-button" aria-label="스트리트 룩 저장" data-liked="false"><span>♡</span><small>418</small></button></div><div class="card-author"><span class="author-avatar av-blue">d</span><span>by <strong>doyoung.daily</strong></span><span class="card-arrow">↗</span></div></article>
+        <article class="trend-card" data-category="daily" data-likes="231"><a href="#community" class="card-image"><img src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=900&q=80" alt="여유로운 주말의 편안한 데일리 룩"><span class="card-tag">DAILY LOOK</span></a><div class="card-info"><div><p class="card-label">SLOW WEEKEND · 05.16</p><h3>느린 주말을 위한 가벼운 레이어링</h3></div><button class="like-button" aria-label="주말 룩 저장" data-liked="false"><span>♡</span><small>231</small></button></div><div class="card-author"><span class="author-avatar av-yellow">a</span><span>by <strong>arin.mood</strong></span><span class="card-arrow">↗</span></div></article>
+        <article class="trend-card" data-category="minimal" data-likes="174"><a href="#community" class="card-image"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80" alt="클래식한 셔츠 스타일링"><span class="card-tag">MINIMAL</span></a><div class="card-info"><div><p class="card-label">THE WHITE SHIRT · 05.14</p><h3>매일 입어도 새로워, 화이트 셔츠의 힘</h3></div><button class="like-button" aria-label="화이트 셔츠 룩 저장" data-liked="false"><span>♡</span><small>174</small></button></div><div class="card-author"><span class="author-avatar av-pink">h</span><span>by <strong>haneul.edit</strong></span><span class="card-arrow">↗</span></div></article>
+      </div>
+      <p id="searchEmpty" role="status" hidden>일치하는 스타일이 없습니다. 다른 검색어나 카테고리를 선택해 주세요.</p><button class="load-more" id="loadMore">전체 스타일 보기</button>
+    </section>
+
+    <section class="community-banner" id="community"><div class="banner-mark">m.</div><div class="banner-copy"><p class="eyebrow">YOUR STYLE, YOUR STORY</p><h2>오늘의 스타일을<br><span>함께 나눠볼까요?</span></h2></div><p class="banner-description">정답 없는 패션의 즐거움.<br>당신의 시선으로 완성한 무드를 보여주세요.</p><button id="shareBtn" class="share-button">이 페이지 공유하기</button><span class="banner-sparkle">✳</span></section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark footer-logo" href="#home">M<span>O</span>DE<span class="wordmark-dot">.</span></a><p>Dress like you mean it.</p><div class="footer-right"><a href="#discover">스타일 둘러보기</a><span>© 2025 MODE STUDIO</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="join-dialog" id="joinDialog" aria-labelledby="savedTitle"><button class="dialog-close" aria-label="저장 목록 닫기">×</button><p class="eyebrow">YOUR SAVED MOODS</p><h2 id="savedTitle">저장한 무드</h2><p>마음에 드는 스타일의 하트를 누르면 이곳에 모입니다. 이 브라우저에 저장됩니다.</p><ul id="savedStyles"></ul></dialog>
+  <script src="./scripts.js" defer></script>
+  <a class="gallery-return" href="../">작품 목록으로</a>
+</body>
+</html>

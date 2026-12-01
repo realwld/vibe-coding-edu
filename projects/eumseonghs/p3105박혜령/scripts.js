@@ -86,9 +86,9 @@ function applyFontScale() {
   if (fontScale === 1.15) document.body.classList.add('font-size-large');
   if (fontScale === 1.3) document.body.classList.add('font-size-xlarge');
   fontSizeLabel.textContent = fontScale === 1 ? '보통' : fontScale === 1.15 ? '크게' : '더 크게';
-  localStorage.setItem('bus-font-scale', String(fontScale));
+  GalleryStorage.set('bus-font-scale', String(fontScale));
 }
-fontScale = Number(localStorage.getItem('bus-font-scale')) || 1;
+fontScale = Number(GalleryStorage.get('bus-font-scale')) || 1;
 if (!fontLevels.includes(fontScale)) fontScale = 1;
 applyFontScale();
 document.querySelector('#font-smaller').addEventListener('click', () => {
@@ -103,7 +103,8 @@ document.querySelector('#font-larger').addEventListener('click', () => {
 });
 const volumeInput = document.querySelector('#speech-volume');
 const volumeValue = document.querySelector('#volume-value');
-speechVolume = Number(localStorage.getItem('bus-speech-volume') ?? 80) / 100;
+const storedVolume = Number(GalleryStorage.get('bus-speech-volume', 80));
+speechVolume = Number.isFinite(storedVolume) ? Math.min(100, Math.max(0, storedVolume)) / 100 : 0.8;
 volumeInput.value = String(Math.round(speechVolume * 100));
 volumeValue.value = `${volumeInput.value}%`;
 volumeInput.setAttribute('aria-valuetext', `${volumeInput.value}퍼센트`);
@@ -111,7 +112,7 @@ volumeInput.addEventListener('input', () => {
   speechVolume = Number(volumeInput.value) / 100;
   volumeValue.value = `${volumeInput.value}%`;
   volumeInput.setAttribute('aria-valuetext', `${volumeInput.value}퍼센트`);
-  localStorage.setItem('bus-speech-volume', volumeInput.value);
+  GalleryStorage.set('bus-speech-volume', volumeInput.value);
   if (speechEnabled && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
     speak('음량을 조절했습니다.');

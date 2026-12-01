@@ -24,3 +24,17 @@ button.addEventListener('click', () => {
   label.textContent = step.label;
   button.innerHTML = current === steps.length - 1 ? '처음부터 <span aria-hidden="true">↻</span>' : '다음으로 <span aria-hidden="true">→</span>';
 });
+
+function restartRitual() {
+  current = 0;
+  const step = steps[0];
+  title.innerHTML = step.title;
+  copy.textContent = step.copy;
+  icon.textContent = step.icon;
+  count.textContent = '01 / 03';
+  fill.style.width = `${100 / steps.length}%`;
+  label.textContent = step.label;
+  button.innerHTML = '다음으로 <span aria-hidden="true">→</span>';
+}
+document.querySelectorAll('a[href="#ritual"]').forEach(link => link.addEventListener('click', restartRitual));
+restartRitual();

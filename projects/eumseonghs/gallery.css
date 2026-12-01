@@ -1,0 +1,7 @@
+.gallery-return{position:fixed;bottom:16px;left:16px;z-index:1000;display:inline-block;padding:10px 16px;background:#252625;color:#fff;border:1px solid #fff8;border-radius:24px;box-shadow:0 3px 16px #0002;font:500 14px/1.4 system-ui,sans-serif;text-decoration:none;letter-spacing:0}
+.gallery-return:hover{background:#514095;color:#fff}
+.gallery-return:focus-visible{outline:3px solid #a58ae9;outline-offset:3px}
+body{padding-bottom:60px}
+:focus-visible{outline:3px solid #7b61b3;outline-offset:4px}
+[hidden]{display:none!important}
+@media print{.gallery-return{display:none}body{padding-bottom:0}}
