@@ -1,0 +1,12 @@
+{
+  "name": "gyeot-theology-study-mate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bible-grounded study Q&A for a Korean static-style site",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

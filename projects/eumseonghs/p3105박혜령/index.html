@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d35">
+  <meta name="description" content="목적지에 가는 버스 출발 정보를 쉽고 크게 확인하는 버스 길잡이입니다.">
+  <title>버스 한눈에 | 출발 정보 길잡이</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./scripts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="버스 한눈에 홈">
+      <span class="brand-icon" aria-hidden="true">B</span>
+      <span>버스 한눈에</span>
+    </a>
+    <div class="topbar-tools" aria-label="화면 및 음성 설정">
+      <div class="font-tools" role="group" aria-label="글씨 크기 조절">
+        <span class="tool-label">글씨 크기</span>
+        <button type="button" class="size-button" id="font-smaller" aria-label="글씨 작게">가−</button>
+        <span id="font-size-label" class="font-size-label" aria-live="polite">보통</span>
+        <button type="button" class="size-button" id="font-larger" aria-label="글씨 크게">가＋</button>
+      </div>
+      <label class="volume-tool" for="speech-volume"><span aria-hidden="true">🔊</span><span class="tool-label">음량</span><input id="speech-volume" type="range" min="0" max="100" value="80" aria-label="음성 안내 음량" aria-valuetext="80퍼센트"><output id="volume-value" for="speech-volume">80%</output></label>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">출발 전에, 한눈에 확인하세요</p>
+        <h1 id="page-title">어디로 가시나요<span class="period">?</span></h1>
+        <p class="hero-description">도착할 곳을 검색하면 가는 버스와 출발 정보를 안내해 드립니다.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="sun"></span><span class="road"></span><span class="bus-art"><i></i><i></i><b></b></span></div>
+    </section>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <h2 id="search-title">도착 장소 검색</h2>
+      <form id="search-form" role="search">
+        <label class="sr-only" for="destination">도착 장소를 입력해 주세요</label>
+        <div class="search-row">
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input id="destination" name="destination" type="search" placeholder="예: 시청, 중앙시장" autocomplete="off" aria-describedby="search-help">
+          <button class="voice-button" id="voice-button" type="button" aria-label="음성으로 장소 검색"><span aria-hidden="true">🎙</span><span class="voice-label">말로 검색</span></button>
+          <button class="search-button" type="submit">검색하기</button>
+        </div>
+        <p id="search-help" class="search-help">장소 이름을 입력하거나 마이크 버튼을 눌러 말씀해 주세요.</p>
+      </form>
+      <div class="quick-search" aria-label="추천 장소">
+        <span>음성 지역</span>
+        <button type="button" data-query="음성터미널">음성터미널 출발</button>
+        <button type="button" data-query="무극">무극</button>
+        <button type="button" data-query="맹동">맹동</button>
+      </div>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-title" aria-live="polite" aria-atomic="false">
+      <div class="results-heading">
+        <div><p class="eyebrow">검색 결과</p><h2 id="results-title">가까운 버스 출발 정보</h2></div>
+        <span id="result-count" class="result-count">장소를 검색해 주세요</span>
+      </div>
+      <div id="result-list" class="result-list">
+        <div class="empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><p>목적지를 검색하시면<br>버스 정보를 크게 안내해 드립니다.</p></div>
+      </div>
+      <p class="data-note"><span aria-hidden="true">ⓘ</span> 시간표 참고 정보이며 실시간 도착·운행 변경 정보는 아닙니다. 출처: <a href="https://tagobus.com/route/33370/TSB281000033" target="_blank" rel="noopener">타고버스 610번</a>, <a href="https://www.namu.moe/w/진천군·음성군%20농어촌버스/충북혁신도시,맹동면" target="_blank" rel="noopener">무극·맹동 시간표 정리</a>.</p>
+    </section>
+
+    <section class="access-card" aria-label="듣기 설정">
+      <span class="access-icon" aria-hidden="true">🔊</span>
+      <div class="access-copy"><strong>결과를 소리로 들을 수 있습니다</strong><span>검색 결과를 음성으로 읽어 드립니다.</span></div>
+      <button id="speech-toggle" class="toggle-button" type="button" aria-pressed="true"><span class="toggle-knob"></span><span id="speech-toggle-label">음성 안내 켜짐</span></button>
+    </section>
+    <p id="announcement" class="sr-only" role="status" aria-live="assertive"></p>
+  </main>
+
+  <footer><p>편하게 찾고, 안전하게 탑승하세요.</p><span>버스 한눈에</span></footer>
+</body>
+</html>

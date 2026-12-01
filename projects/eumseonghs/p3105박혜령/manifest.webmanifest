@@ -1,0 +1,11 @@
+﻿{
+  "name": "버스 한눈에",
+  "short_name": "버스 한눈에",
+  "lang": "ko-KR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#123d35",
+  "description": "목적지에 가는 버스 출발 정보를 쉽고 크게 확인합니다."
+}

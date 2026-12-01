@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모아 — 오늘의 영화 취향</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header><a class="brand" href="#top">moa<span>.</span></a><nav><a href="#discover">영화 찾기</a><a href="#saved">내 컬렉션 <b id="saved-count">0</b></a></nav><span class="avatar">지</span></header>
+  <main id="top">
+    <section class="hero" id="discover"><div><small class="eyebrow">YOUR NEXT MOVIE, FOUND</small><h1>오늘은 어떤 영화가<br>마음에 <em>들어올까요?</em></h1><p>지금의 기분과 취향에 맞는 영화를 모아봤어요.</p><div class="moods"><span>지금 기분은</span><button class="selected" data-mood="all">다 좋아요</button><button data-mood="따뜻한">따뜻한</button><button data-mood="짜릿한">짜릿한</button><button data-mood="생각하는">생각하는</button></div></div><div class="hero-art"><div class="sun"></div><div class="ticket back">TONIGHT'S PICK<br><b>어떤 이야기가<br>기다릴까요?</b></div><div class="ticket front">✦<small>MOA'S CURATION</small><b>영화 한 편,<br>마음 한 조각.</b><i>취향을 따라 발견해요</i></div></div></section>
+    <section class="filters"><div class="genres"><button class="active" data-genre="전체">전체</button><button data-genre="드라마">드라마</button><button data-genre="로맨스">로맨스</button><button data-genre="코미디">코미디</button><button data-genre="스릴러">스릴러</button><button data-genre="판타지">판타지</button></div><input id="search" type="search" placeholder="⌕  영화 제목 검색"></section>
+    <section class="catalog"><div class="section-title"><div><small>HANDPICKED FOR YOU</small><h2 id="heading">오늘의 발견</h2></div><button id="sort">추천순 ↕</button></div><div class="grid" id="movies"></div><p class="empty" id="empty" hidden>찾는 영화가 없어요. 다른 제목이나 장르로 다시 찾아보세요.</p></section>
+    <section class="saved" id="saved"><div><small>A LITTLE LIST FOR LATER</small><h2>보고 싶은 영화,<br>여기에 모아두세요.</h2><p>마음에 드는 영화를 담아두면 나만의 리스트가 완성돼요.</p></div><div class="saved-box" id="saved-box">＋<span>저장한 영화가 여기 모여요</span></div><a href="#discover">영화 더 둘러보기 ↗</a></section>
+  </main><footer><a class="brand" href="#top">moa<span>.</span></a><span>좋아하는 이야기를 만나는 작은 순간.</span><small>© MOA FILM CLUB</small></footer>
+  <dialog id="detail"><button class="close">×</button><div id="detail-body"></div></dialog><script src="./scripts.js"></script>
+</body></html>

@@ -47,3 +47,13 @@ a.work-preview:hover .work-open{transform:translate(3px,-3px)}
 .empty-collection p{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 23px}
 @media(max-width:900px){.collection-tile{padding:25px;min-height:350px}.collection-tile h3{font-size:33px}.collection-symbol{font-size:135px;right:15px;top:70px}.collection-cta{font-size:9px}.collection-cta>span{font-size:10px}.work-preview{height:260px;padding:24px}.work-body{padding:24px}.work-preview>strong{font-size:33px}.work-preview .work-clock{font-size:74px}}
 @media(max-width:640px){.collection-grid,.work-grid{grid-template-columns:1fr;gap:22px}.collection-tile{min-height:325px}.collection-tile h3{font-size:35px;margin-top:18px}.collection-symbol{right:20px;top:50px;font-size:150px}.collection-hero{padding-top:22px;padding-bottom:34px}.back-link{margin-bottom:29px}.collection-hero h1{font-size:39px;letter-spacing:-2.5px}.collection-hero p{font-size:12px}.work-preview{height:275px}.work-preview>strong{font-size:37px}.work-preview .work-clock{font-size:84px}.work-body h3{font-size:23px}.collection-note{margin-bottom:35px}.collection-end{flex-direction:column;gap:16px;padding:25px 0 30px}.empty-collection{padding:35px 20px}.empty-collection h3{font-size:21px}}
+
+/* Student project gallery */
+.student-preview{background:var(--preview-bg);color:var(--preview-ink)}
+.student-preview>strong{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-1.5px}
+.student-card .work-body h3{font-size:1.4rem;line-height:1.5}
+.student-card .work-body p{font-size:1rem;line-height:1.8}
+.student-card .work-body .work-notice{min-height:0;font-size:.875rem;padding:10px 12px;background:#eeeade;color:#51482f;border-left:3px solid #8e7b43}
+.student-card .text-link{font-size:.875rem}
+.student-card .project-index,.student-card .sample,.student-card .tags span{font-size:.75rem;letter-spacing:0}
+.student-card .work-kicker,.student-card .work-preview-caption{font-size:.75rem}

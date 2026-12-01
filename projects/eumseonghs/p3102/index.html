@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="신학 공부가 막힐 때, 편하게 질문하고 생각을 정리해 보세요.">
+  <title>곁 — 신학 공부 질문 노트</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./scripts.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="사이드 메뉴">
+      <a class="brand" href="./index.html" aria-label="곁 홈">
+        <span class="brand-mark" aria-hidden="true">ㄱ</span>
+        <span>곁<span class="brand-dot">.</span></span>
+      </a>
+      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> 새 질문 시작</button>
+      <div class="side-label">둘러보기</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#home"><span aria-hidden="true">⌂</span> 질문하기</a>
+        <a class="nav-link" href="#topics"><span aria-hidden="true">▦</span> 공부 주제</a>
+        <a class="nav-link" href="#guide"><span aria-hidden="true">♡</span> 사용 안내</a>
+      </nav>
+      <div class="side-note"><span class="note-sparkle">✳</span><p>모르는 걸 묻는 건<br>공부의 좋은 시작이야.</p></div>
+      <div class="profile"><div class="avatar">곁</div><div><strong>오늘도 공부 중</strong><small>천천히, 함께 해요</small></div><span class="profile-more">···</span></div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar"><span class="breadcrumb">질문하기 <span>/</span> 새 대화</span><button class="help-button" type="button" aria-label="사용 안내" onclick="document.querySelector('#guide').scrollIntoView({behavior:'smooth'})">?</button></header>
+      <section class="welcome" id="welcome">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THEOLOGY STUDY MATE</div>
+        <h1>공부하다 막히면,<br><span>여기서 같이 풀어봐.</span></h1>
+        <p class="intro">성경이나 신학 개념이 헷갈릴 때 편하게 물어봐.<br>차근차근 생각을 정리할 수 있게 도와줄게.</p>
+
+        <div class="question-box">
+          <label class="sr-only" for="question-input">궁금한 내용을 입력하세요</label>
+          <textarea id="question-input" rows="2" placeholder="지금 궁금한 걸 편하게 적어봐..." maxlength="600"></textarea>
+          <div class="composer-bottom"><span class="input-hint"><span class="hint-icon">↵</span> Enter로 질문하기 · Shift + Enter로 줄바꿈</span><button id="send-button" class="send-button" type="button" aria-label="질문 보내기"><span>질문하기</span><span aria-hidden="true">↑</span></button></div>
+        </div>
+        <div class="suggestion-heading"><span>이런 질문도 좋아</span><span class="suggestion-rule"></span><span class="suggestion-spark">✳</span></div>
+        <div class="suggestions">
+          <button class="suggestion" data-question="칭의와 성화는 어떻게 달라?"><span class="suggestion-icon lilac">✳</span><span><strong>칭의와 성화</strong><small>비슷해 보여서 헷갈려</small></span><span class="card-arrow">↗</span></button>
+          <button class="suggestion" data-question="구약의 언약이란 무엇인지 쉽게 설명해줘."><span class="suggestion-icon peach">⌁</span><span><strong>구약의 언약</strong><small>핵심 개념부터 차근차근</small></span><span class="card-arrow">↗</span></button>
+          <button class="suggestion" data-question="공관복음서가 무엇이고 왜 그렇게 부르는지 알려줘."><span class="suggestion-icon mint">▤</span><span><strong>공관복음서</strong><small>복음서 사이의 관계 알아보기</small></span><span class="card-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section class="conversation hidden" id="conversation" aria-live="polite">
+        <div class="conversation-title"><span class="assistant-avatar">ㄱ</span><div><strong>곁과 공부하기</strong><small><span class="online-dot"></span> 편하게 질문해 봐</small></div></div>
+        <div class="messages" id="messages"></div>
+        <div class="followup" id="followup"><span>더 궁금한 점이 있어?</span><button type="button" data-question="조금 더 쉽게 예를 들어 설명해줘.">예를 들어 설명해줘 <span>↗</span></button><button type="button" data-question="이 주제와 관련된 성경 구절이나 참고 자료를 알려줘.">관련 구절이 궁금해 <span>↗</span></button></div>
+        <div class="question-box compact"><label class="sr-only" for="followup-input">추가 질문을 입력하세요</label><textarea id="followup-input" rows="1" placeholder="이어서 궁금한 걸 물어봐..."></textarea><div class="composer-bottom"><span class="input-hint">천천히 물어봐도 괜찮아</span><button id="followup-send" class="send-button" type="button" aria-label="추가 질문 보내기"><span>보내기</span><span aria-hidden="true">↑</span></button></div></div>
+      </section>
+
+      <footer class="page-footer" id="guide"><span>✳</span> 답변은 Korean Daily Version(KDV) 본문을 바탕으로 정리해. 해석이 달라질 수 있으니 수업 자료와 교단 전통도 함께 살펴봐.</footer>
+    </main>
+    <aside class="right-rail" id="topics">
+      <div class="rail-top"><span>STUDY NOTE</span><span class="rail-menu">···</span></div>
+      <div class="rail-art"><div class="art-sun"></div><div class="art-book book-back"></div><div class="art-book book-front"><span>VERBUM</span><span class="book-line"></span><span class="book-cross">✳</span></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-ground"></div></div>
+      <div class="rail-copy"><div class="rail-kicker">A LITTLE REMINDER</div><h2>답을 찾는 과정도<br>배움의 일부야.</h2><p>한 번에 다 이해하지 못해도 괜찮아. 하나씩 질문하다 보면 생각이 조금씩 선명해질 거야.</p></div>
+      <div class="topic-list"><div class="topic-heading">공부할 때 기억하기 <span>✳</span></div><div class="topic-row"><span class="topic-number">01</span><span>질문을 작게 나눠보기</span><span class="topic-arrow">↗</span></div><div class="topic-row"><span class="topic-number">02</span><span>맥락을 함께 살펴보기</span><span class="topic-arrow">↗</span></div><div class="topic-row"><span class="topic-number">03</span><span>수업 자료와 비교해보기</span><span class="topic-arrow">↗</span></div></div>
+      <div class="rail-foot">MADE FOR YOUR STUDY DAYS <span>✳</span></div>
+    </aside>
+  </div>
+</body>
+</html>

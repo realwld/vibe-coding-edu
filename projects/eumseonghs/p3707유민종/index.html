@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>툰픽 — 오늘의 웹툰 추천</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./scripts.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="툰픽 홈"><span class="brand-mark">T</span> toonpick<span class="brand-dot">.</span></a>
+    <a class="header-link" href="#genres">장르 둘러보기 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT FAVORITE</p>
+        <h1>다음 정주행,<br><span>툰픽</span>이 골라줄게요.</h1>
+        <p class="hero-sub">취향에 맞는 장르를 고르면<br>오늘 읽을 웹툰을 추천해 드려요.</p>
+        <a class="scroll-link" href="#genres">내 취향 찾기 <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
+        <div class="book book-back"><span>오늘은</span><b>어떤 이야기?</b></div>
+        <div class="book book-front"><span class="book-label">PICK #01</span><b>취향을<br>넘기는 순간</b><span class="book-bottom">당신의 다음 최애를 찾아서</span></div>
+        <div class="hero-sticker">31<br><small>GENRES</small></div>
+      </div>
+      <div class="hero-foot"><span>SCROLL TO EXPLORE</span><span class="hero-line"></span><span>01 — 03</span></div>
+    </section>
+
+    <section class="recommend section-wrap" id="genres">
+      <div class="section-heading">
+        <div><p class="eyebrow blue">FIND YOUR MOOD</p><h2>지금 어떤 이야기가<br>읽고 싶나요?</h2></div>
+        <p class="heading-note">마음이 끌리는 장르를 골라보세요.<br>한 번 더 누르면 선택이 해제돼요.</p>
+      </div>
+      <div class="genre-tools">
+        <div class="genre-count"><span id="genreCount">31</span> GENRES <span class="count-divider">/</span> <span class="muted">취향을 선택해 주세요</span></div>
+        <button class="reset-button" id="resetButton" type="button">초기화 <span>↺</span></button>
+      </div>
+      <div class="genre-grid" id="genreGrid" aria-label="웹툰 장르"></div>
+      <div class="action-row">
+        <p id="selectionHint" aria-live="polite">장르를 선택하면 추천이 시작돼요.</p>
+        <button class="pick-button" id="pickButton" type="button" disabled>웹툰 추천받기 <span>→</span></button>
+      </div>
+      <section class="results" id="results" aria-live="polite" hidden>
+        <div class="results-heading"><div><p class="eyebrow blue">MADE FOR YOUR TASTE</p><h2>이런 이야기는 어때요?</h2></div><span class="result-count" id="resultCount"></span></div>
+        <div class="card-grid" id="cardGrid"></div>
+        <button class="again-button" id="againButton" type="button">다른 추천 보기 <span>↻</span></button>
+        <p class="sample-note">아래 작품은 장르 탐색을 위한 샘플 추천이에요.</p>
+      </section>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="./index.html"><span class="brand-mark">T</span> toonpick<span class="brand-dot">.</span></a><span>취향을 발견하는 가장 즐거운 방법.</span><span>MADE FOR WEBTOON LOVERS · 2025</span></footer>
+</body>
+</html>
